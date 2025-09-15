@@ -1,0 +1,62 @@
+version: "3.9"
+
+services:
+  influxdb:
+    image: influxdb:1.8
+    container_name: influxdb
+    restart: always
+    ports:
+      - "8086:8086"   # API InfluxDB
+      - "2003:2003"   # protocole Graphite (Gatling -> InfluxDB)
+    environment:
+      - INFLUXDB_DB=gatling
+      - INFLUXDB_USER=gatling
+      - INFLUXDB_USER_PASSWORD=gatling
+    volumes:
+      - influx_data:/var/lib/influxdb
+      - ./influxdb/influxdb.conf:/etc/influxdb/influxdb.conf:ro
+    command: -config /etc/influxdb/influxdb.conf
+
+  grafana:
+    image: grafana/grafana:10.2.2
+    container_name: grafana
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      - GF_SECURITY_ADMIN_USER=admin
+      - GF_SECURITY_ADMIN_PASSWORD=admin
+    depends_on:
+      - influxdb
+    volumes:
+      - grafana_data:/var/lib/grafana
+
+  gatling-node1:
+    build: ./gatling
+    container_name: gatling-node1
+    working_dir: /opt/gatling
+    tty: true
+    stdin_open: true
+    depends_on:
+      - influxdb
+    volumes:
+      - ./gatling/simulations:/opt/gatling/user-files/simulations
+      - ./gatling/results/node1:/opt/gatling/results
+      - ./gatling/conf/gatling.conf:/opt/gatling/conf/gatling.conf
+
+  gatling-node2:
+    build: ./gatling
+    container_name: gatling-node2
+    working_dir: /opt/gatling
+    tty: true
+    stdin_open: true
+    depends_on:
+      - influxdb
+    volumes:
+      - ./gatling/simulations:/opt/gatling/user-files/simulations
+      - ./gatling/results/node2:/opt/gatling/results
+      - ./gatling/conf/gatling.conf:/opt/gatling/conf/gatling.conf
+
+volumes:
+  influx_data:
+  grafana_data:

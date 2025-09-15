@@ -1,0 +1,15 @@
+global:
+  scrape_interval: 5s
+  evaluation_interval: 5s
+
+scrape_configs:
+  # métriques applicatives de l'API (Prometheus client)
+  - job_name: "api"
+    static_configs:
+      - targets: ["api:8080"]
+    metrics_path: /metrics
+
+  # métriques Docker par container via cAdvisor
+  - job_name: "cadvisor"
+    static_configs:
+      - targets: ["cadvisor:8080"]

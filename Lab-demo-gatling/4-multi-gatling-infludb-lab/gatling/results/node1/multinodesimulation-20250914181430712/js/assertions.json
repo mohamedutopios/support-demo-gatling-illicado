@@ -1,0 +1,10 @@
+{
+  "simulation": "MultiNodeSimulation",
+  "simulationId": "multinodesimulation-20250914181430712",
+  "start": 1757873671003,
+  "description": "",
+  "scenarios": ["MultiNodeLoad"],
+  "assertions": [
+
+  ]
+}

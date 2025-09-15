@@ -1,0 +1,27 @@
+{
+  "simulation": "CrudSimulation",
+  "simulationId": "crudsimulation-20250912160258675",
+  "start": 1757692978943,
+  "description": "",
+  "scenarios": ["CRUD Products"],
+  "assertions": [
+{
+  "path": "Global",
+  "target": "95th percentile of response time",
+  "condition": "is less than",
+  "expectedValues": [800.0],
+  "result": true,
+  "message": "Global: 95th percentile of response time is less than 800.0",
+  "actualValue": [3.0]
+},
+{
+  "path": "Global",
+  "target": "percentage of successful events",
+  "condition": "is greater than",
+  "expectedValues": [98.0],
+  "result": true,
+  "message": "Global: percentage of successful events is greater than 98.0",
+  "actualValue": [100.0]
+}
+  ]
+}
